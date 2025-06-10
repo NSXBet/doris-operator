@@ -32,5 +32,5 @@ roleRef:
   name: {{ template "kube-doris.name" . }}-operator
 subjects:
   - kind: ServiceAccount
-    name: {{ template "kube-doris.name" . }}-operator
-    namespace: {{ template "operator.namespace" . }}
+    name: {{ template  "operator.serviceAccountName" . }}
+    namespace: {{ template  "operator.namespace" . }}
