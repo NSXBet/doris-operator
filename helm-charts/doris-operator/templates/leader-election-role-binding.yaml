@@ -35,3 +35,23 @@ subjects:
   - kind: ServiceAccount
     name: {{ template  "operator.serviceAccountName" . }}
     namespace: {{ template  "operator.namespace" . }}
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRoleBinding
+metadata:
+  labels:
+    app.kubernetes.io/name: clusterrolebinding
+    app.kubernetes.io/instance: doris-operator-global-read-clusterrolebinding
+    app.kubernetes.io/component: rbac
+    app.kubernetes.io/created-by: {{ template "kube-doris.name" . }}-operator
+    app.kubernetes.io/part-of: {{ template "kube-doris.name" . }}-operator
+    app.kubernetes.io/managed-by: {{ .Release.Service }}
+  name: doris-operator-global-read-clusterrolebinding
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: ClusterRole
+  name: doris-operator-global-read-clusterrole
+subjects:
+  - kind: ServiceAccount
+    name: {{ template  "operator.serviceAccountName" . }}
+    namespace: {{ template  "operator.namespace" . }}

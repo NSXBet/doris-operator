@@ -59,3 +59,50 @@ rules:
     verbs:
       - create
       - patch
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRole
+metadata:
+  labels:
+    app.kubernetes.io/name: clusterrole
+    app.kubernetes.io/instance: doris-operator-global-read-clusterrole
+    app.kubernetes.io/component: rbac
+    app.kubernetes.io/created-by: {{ template "kube-doris.name" . }}-operator
+    app.kubernetes.io/part-of: {{ template "kube-doris.name" . }}-operator
+    app.kubernetes.io/managed-by: {{ .Release.Service }}
+  name: doris-operator-global-read-clusterrole
+rules:
+  - apiGroups:
+      - ""
+    resources:
+      - pods
+      - services
+      - configmaps
+    verbs:
+      - get
+      - list
+      - watch
+  - apiGroups:
+      - apps
+    resources:
+      - statefulsets
+    verbs:
+      - get
+      - list
+      - watch
+  - apiGroups:
+      - doris.selectdb.com
+    resources:
+      - dorisclusters
+    verbs:
+      - get
+      - list
+      - watch
+  - apiGroups:
+      - disaggregated.cluster.doris.com
+    resources:
+      - dorisdisaggregatedclusters
+    verbs:
+      - get
+      - list
+      - watch
