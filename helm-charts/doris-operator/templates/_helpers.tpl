@@ -18,7 +18,11 @@
 *}
 
 {{- define "operator.serviceAccountName" -}}
+{{- if .Values.serviceAccount.name }}
+{{- .Values.serviceAccount.name }}
+{{- else }}
 {{- print "doris-operator" }}
+{{- end }}
 {{- end }}
 
 {{- define "operator.container.name" -}}
