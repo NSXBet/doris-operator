@@ -32,7 +32,7 @@ jobs:
         with:
           fetch-depth: 0
       - name: Install Helm
-        uses: azure/setup-helm@v3
+        uses: nsx-actions/azure_setup-helm@v3
       - name: package and index
         run: |
           cd helm-charts
